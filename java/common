@@ -13,7 +13,7 @@ if [ -z "$image" ]; then
     exit 1
 fi
 
-common_args="--add-host host.docker.internal:host-gateway --hostname java-dev --group-add 117 \
+common_args="--add-host host.docker.internal:host-gateway --network host --group-add 117 \
             -v /tmp/.X11-unix:/tmp/.X11-unix -v /mnt/wslg:/mnt/wslg \
             -v /run/user/1000:/run/user/1000 -v /etc/localtime:/etc/localtime:ro \
             -e DISPLAY -e WAYLAND_DISPLAY -e XDG_RUNTIME_DIR -e PULSE_SERVER \
