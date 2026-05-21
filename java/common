@@ -13,7 +13,7 @@ if [ -z "$image" ]; then
     exit 1
 fi
 
-common_args="--add-host host.docker.internal:host-gateway --network host --group-add 117 \
+common_args="--network host --group-add 117 -e HTTPS_PROXY -e HTTP_PROXY -e NO_PROXY \
             -v /tmp/.X11-unix:/tmp/.X11-unix -v /mnt/wslg:/mnt/wslg \
             -v /run/user/1000:/run/user/1000 -v /etc/localtime:/etc/localtime:ro \
             -e DISPLAY -e WAYLAND_DISPLAY -e XDG_RUNTIME_DIR -e PULSE_SERVER \
@@ -27,7 +27,6 @@ common_args="--add-host host.docker.internal:host-gateway --network host --group
             -v $HOME/.copilot:$homedir/.copilot \
             -v $HOME/source:$homedir/source -v $HOME/java:$homedir/java \
             -v $HOME/workspace:$homedir/workspace -v $HOME/.gitconfig:$homedir/.gitconfig \
-            -e HTTPS_PROXY -e HTTP_PROXY -e NO_PROXY \
             $DOCKER_EXTRA_ARGS"
 
 ensuredir() {
