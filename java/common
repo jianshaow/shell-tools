@@ -101,7 +101,8 @@ cmd() {
         docker rm $name
         echo 'done'
     elif [ "$state" == "running" ]; then
-        echo "an $name instance is running..."
+        echo "joining existing $name instance..."
+        docker exec -it $name bash
         exit 0
     fi
 
