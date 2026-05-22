@@ -1,6 +1,5 @@
 #!/bin/bash
 
-image="jianshao/java-dev:21"
 . common
 
 cmd java-dev $1

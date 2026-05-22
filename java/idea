@@ -1,6 +1,5 @@
 #!/bin/bash
 
-image="jianshao/java-dev:21"
 . common
 
 case $1 in
