@@ -29,43 +29,33 @@ common_args="--network host --group-add 117 -e HTTPS_PROXY -e HTTP_PROXY -e NO_P
             -v $HOME/workspace:$homedir/workspace -v $HOME/.gitconfig:$homedir/.gitconfig \
             $DOCKER_EXTRA_ARGS"
 
-ensuredir() {
-    if [ ! -d "$HOME/.config" ]; then
-        mkdir $HOME/.config
+ensure_dir() {
+    dir=$1
+    if [ ! -d "$dir" ]; then
+        mkdir $dir
     fi
-    if [ ! -d "$HOME/.cache" ]; then
-        mkdir $HOME/.cache
+}
+
+ensure_file() {
+    file=$1
+    if [ ! -f "$file" ]; then
+        touch $file
     fi
-    if [ ! -d "$HOME/.ssh" ]; then
-        mkdir $HOME/.ssh
-    fi
-    if [ ! -d "$HOME/.local" ]; then
-        mkdir $HOME/.local
-    fi
-    if [ ! -d "$HOME/.java" ]; then
-        mkdir $HOME/.java
-    fi
-    if [ ! -d "$HOME/.m2" ]; then
-        mkdir $HOME/.m2
-    fi
-    if [ ! -d "$HOME/.p2" ]; then
-        mkdir $HOME/.p2
-    fi
-    if [ ! -d "$HOME/.jbr" ]; then
-        mkdir $HOME/.jbr
-    fi
-    if [ ! -d "$HOME/.eclipse" ]; then
-        mkdir $HOME/.eclipse
-    fi
-    if [ ! -d "$HOME/.cloudflared" ]; then
-        mkdir $HOME/.cloudflared
-    fi
-    if [ ! -f "$HOME/.gitconfig" ]; then
-        touch $HOME/.gitconfig
-    fi
-    if [ ! -d "$HOME/.copilot" ]; then
-        mkdir $HOME/.copilot
-    fi
+}
+
+ensure_mounts() {
+    ensure_dir "$HOME/.config"
+    ensure_dir "$HOME/.cache"
+    ensure_dir "$HOME/.ssh"
+    ensure_dir "$HOME/.local"
+    ensure_dir "$HOME/.java"
+    ensure_dir "$HOME/.m2"
+    ensure_dir "$HOME/.p2"
+    ensure_dir "$HOME/.jbr"
+    ensure_dir "$HOME/.eclipse"
+    ensure_dir "$HOME/.cloudflared"
+    ensure_dir "$HOME/.copilot"
+    ensure_file "$HOME/.gitconfig"
 }
 
 start() {
@@ -84,7 +74,7 @@ start() {
         exit 0
     fi
 
-    ensuredir
+    ensure_mounts
     echo "$name starting ..."
     docker run $common_args --name $name -d $image $cmd
     echo 'done'
@@ -102,11 +92,11 @@ cmd() {
         echo 'done'
     elif [ "$state" == "running" ]; then
         echo "joining existing $name instance..."
-        docker exec -it $name bash
+        docker exec -it $name docker-entrypoint.sh bash
         exit 0
     fi
 
-    ensuredir
+    ensure_mounts
     docker run $common_args --name $name --rm -it $image $cmd
 }
 
@@ -122,7 +112,7 @@ remove() {
 
 shell() {
     name=$1
-    docker exec -it $name bash
+    docker exec -it $name docker-entrypoint.sh bash
 }
 
 status() {
