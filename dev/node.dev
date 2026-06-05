@@ -3,8 +3,7 @@
 . common
 
 if [ -z "$node_image" ]; then
-    echo "node_image variable is not set, please set it in env.sh."
-    exit 1
+    node_image=jianshao/node-dev:lts
 fi
 
 image=$node_image
