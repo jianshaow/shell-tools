@@ -2,44 +2,45 @@
 
 script_dir=$(dirname $0)
 
-homedir=/home/ubuntu
-
 if [ -f "$script_dir/env.sh" ]; then
     . "$script_dir/env.sh"
 fi
 
-if [ -z "$image" ]; then
-    echo "image variable is not set, please set it in env.sh or the script itself"
-    exit 1
-fi
+init_docker_args() {
+    if [ -z "$homedir" ]; then
+        echo "homedir variable is not set, please set it in env.sh or the script itself"
+        exit 1
+    fi
 
-common_args="--network host --group-add 117 -e HTTPS_PROXY -e HTTP_PROXY -e NO_PROXY \
-            -v /tmp/.X11-unix:/tmp/.X11-unix -v /mnt/wslg:/mnt/wslg \
-            -v /run/user/1000:/run/user/1000 -v /etc/localtime:/etc/localtime:ro \
-            -e DISPLAY -e WAYLAND_DISPLAY -e XDG_RUNTIME_DIR -e PULSE_SERVER \
-            -v /usr/bin/docker:/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock \
-            -v /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins \
-            -v $HOME/.config:$homedir/.config -v $HOME/.cache:$homedir/.cache \
-            -v $HOME/.local:$homedir/.local -v $HOME/.ssh:$homedir/.ssh \
-            -v $HOME/.java:$homedir/.java -v $HOME/.m2:$homedir/.m2 \
-            -v $HOME/.p2:$homedir/.p2 -v $HOME/.eclipse:$homedir/.eclipse \
-            -v $HOME/.jbr:$homedir/.jbr  -v $HOME/.cloudflared:$homedir/.cloudflared \
-            -v $HOME/.copilot:$homedir/.copilot \
-            -v $HOME/source:$homedir/source -v $HOME/java:$homedir/java \
-            -v $HOME/workspace:$homedir/workspace -v $HOME/.gitconfig:$homedir/.gitconfig \
-            $DOCKER_EXTRA_ARGS"
+    if [ -z "$image" ]; then
+        echo "image variable is not set, please set it in env.sh or the script itself"
+        exit 1
+    fi
+
+    docker_args="--network host --group-add 117 -e HTTPS_PROXY -e HTTP_PROXY -e NO_PROXY \
+                -e DISPLAY -e WAYLAND_DISPLAY -e XDG_RUNTIME_DIR -e PULSE_SERVER \
+                -v /tmp/.X11-unix:/tmp/.X11-unix -v /mnt/wslg:/mnt/wslg \
+                -v /run/user/1000:/run/user/1000 -v /etc/localtime:/etc/localtime:ro \
+                -v /usr/bin/docker:/usr/bin/docker -v /var/run/docker.sock:/var/run/docker.sock \
+                -v /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins \
+                -v $HOME/.config:$homedir/.config -v $HOME/.cache:$homedir/.cache \
+                -v $HOME/.local:$homedir/.local -v $HOME/.ssh:$homedir/.ssh \
+                -v $HOME/.copilot:$homedir/.copilot -v $HOME/.gitconfig:$homedir/.gitconfig \
+                -v $HOME/source:$homedir/source -v $HOME/workspace:$homedir/workspace \
+                $DOCKER_EXTRA_ARGS $docker_args"
+}
 
 ensure_dir() {
     dir=$1
     if [ ! -d "$dir" ]; then
-        mkdir $dir
+        mkdir -p "$dir"
     fi
 }
 
 ensure_file() {
     file=$1
     if [ ! -f "$file" ]; then
-        touch $file
+        touch "$file"
     fi
 }
 
@@ -67,7 +68,7 @@ start() {
     if [ "$state" == "exited" ]; then
         echo "$name starting ..."
         docker start $name
-        echo 'done'
+        echo "done"
         exit 0
     elif [ "$state" == "running" ]; then
         echo "an $name instance is running..."
@@ -76,20 +77,21 @@ start() {
 
     ensure_mounts
     echo "$name starting ..."
-    docker run $common_args --name $name -d $image $cmd
-    echo 'done'
+    init_docker_args
+    docker run $docker_args --name $name -d $image $cmd
+    echo "done"
 }
 
-cmd() {
+exec_cmd() {
     name=$1
     cmd=$2
 
     state=$(docker ps -af name=$name --format json|jq -r '.State')
 
     if [ "$state" == "exited" ]; then
-        echo "$name removing ..."
+        echo "existing $name instance removing ..."
         docker rm $name
-        echo 'done'
+        echo "done"
     elif [ "$state" == "running" ]; then
         echo "joining existing $name instance..."
         docker exec -it $name docker-entrypoint.sh bash
@@ -97,7 +99,8 @@ cmd() {
     fi
 
     ensure_mounts
-    docker run $common_args --name $name --rm -it $image $cmd
+    init_docker_args
+    docker run $docker_args --name $name --rm -it $image $cmd
 }
 
 stop() {

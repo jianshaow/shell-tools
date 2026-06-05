@@ -1,0 +1,14 @@
+#!/bin/bash
+
+. common
+
+if [ -z "$node_image" ]; then
+    echo "node_image variable is not set, please set it in env.sh."
+    exit 1
+fi
+
+image=$node_image
+homedir=/home/node
+docker_args="$node_docker_args"
+
+exec_cmd node-dev bash

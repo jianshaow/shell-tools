@@ -1,0 +1,17 @@
+#!/bin/bash
+
+. common
+
+if [ -z "$java_image" ]; then
+    echo "java_image variable is not set, please set it in env.sh."
+    exit 1
+fi
+
+image=$java_image
+homedir=/home/ubuntu
+docker_args="-v $HOME/.java:$homedir/.java -v $HOME/.m2:$homedir/.m2 \
+             -v $HOME/.p2:$homedir/.p2 -v $HOME/.eclipse:$homedir/.eclipse \
+             -v $HOME/.jbr:$homedir/.jbr -v $HOME/java:$homedir/java \
+             $java_docker_args"
+
+exec_cmd java-dev bash
