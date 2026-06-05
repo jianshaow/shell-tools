@@ -2,6 +2,13 @@
 
 . common
 
+ensure_dir "$HOME/.eclipse"
+ensure_dir "$HOME/.java"
+ensure_dir "$HOME/.jbr"
+ensure_dir "$HOME/.m2"
+ensure_dir "$HOME/.p2"
+ensure_dir "$HOME/java"
+
 if [ -z "$java_image" ]; then
     java_image=jianshao/java-dev:21
 fi

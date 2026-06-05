@@ -49,12 +49,6 @@ ensure_mounts() {
     ensure_dir "$HOME/.cache"
     ensure_dir "$HOME/.ssh"
     ensure_dir "$HOME/.local"
-    ensure_dir "$HOME/.java"
-    ensure_dir "$HOME/.m2"
-    ensure_dir "$HOME/.p2"
-    ensure_dir "$HOME/.jbr"
-    ensure_dir "$HOME/.eclipse"
-    ensure_dir "$HOME/.cloudflared"
     ensure_dir "$HOME/.copilot"
     ensure_file "$HOME/.gitconfig"
 }

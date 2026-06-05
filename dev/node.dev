@@ -2,6 +2,9 @@
 
 . common
 
+ensure_dir "$HOME/.npm"
+ensure_dir "$HOME/.pnpm"
+
 if [ -z "$node_image" ]; then
     node_image=jianshao/node-dev:lts
 fi
