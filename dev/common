@@ -30,9 +30,9 @@ init_docker_args() {
                 -v /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins \
                 -v $HOME/.config:$homedir/.config -v $HOME/.cache:$homedir/.cache \
                 -v $HOME/.local:$homedir/.local -v $HOME/.ssh:$homedir/.ssh \
-                -v $HOME/.copilot:$homedir/.copilot -v $HOME/.gitconfig:$homedir/.gitconfig \
-                -v $HOME/source:$homedir/source -v $HOME/workspace:$homedir/workspace \
-                $DOCKER_EXTRA_ARGS $docker_args"
+                -v $HOME/.copilot:$homedir/.copilot -v $HOME/.opencode:$homedir/.opencode \
+                -v $HOME/.gitconfig:$homedir/.gitconfig -v $HOME/source:$homedir/source \
+                -v $HOME/workspace:$homedir/workspace $DOCKER_EXTRA_ARGS $docker_args"
 }
 
 ensure_dir() {
@@ -55,6 +55,7 @@ ensure_mounts() {
     ensure_dir "$HOME/.ssh"
     ensure_dir "$HOME/.local"
     ensure_dir "$HOME/.copilot"
+    ensure_dir "$HOME/.opencode"
     ensure_file "$HOME/.gitconfig"
 }
 
