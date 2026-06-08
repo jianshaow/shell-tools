@@ -20,4 +20,4 @@ docker_args="-v $HOME/.java:$homedir/.java -v $HOME/.m2:$homedir/.m2 \
              -v $HOME/.jbr:$homedir/.jbr -v $HOME/java:$homedir/java \
              $java_docker_args"
 
-exec_cmd java-dev bash
+exec_cmd dev-java bash

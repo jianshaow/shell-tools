@@ -14,4 +14,4 @@ homedir=/home/node
 docker_args="-v $HOME/.npm:$homedir/.npm -v $HOME/.pnpm:$homedir/.pnpm \
              $node_docker_args"
 
-exec_cmd node-dev bash
+exec_cmd dev-node bash
