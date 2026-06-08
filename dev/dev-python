@@ -8,7 +8,7 @@ if [ -z "$python_image" ]; then
 fi
 
 image=$python_image
-homedir=/home/ubuntu
+homedir=/home/devel
 docker_args="$python_docker_args"
 
 exec_cmd dev-python bash
