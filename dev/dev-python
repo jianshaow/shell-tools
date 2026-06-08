@@ -3,8 +3,7 @@
 . common
 
 if [ -z "$python_image" ]; then
-    echo "python_image variable is not set, please set it in env.sh."
-    exit 1
+    python_image=jianshao/py-dev-base:3.12
 fi
 
 image=$python_image
