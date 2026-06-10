@@ -1,16 +1,16 @@
 #!/bin/bash
 
+if [ -z "$node_image" ]; then
+    node_image=jianshao/node-dev:lts
+fi
+image=$node_image
+homedir=/home/node
+
 . common
 
 ensure_dir "$HOME/.npm"
 ensure_dir "$HOME/.pnpm"
 
-if [ -z "$node_image" ]; then
-    node_image=jianshao/node-dev:lts
-fi
-
-image=$node_image
-homedir=/home/node
 docker_args="-v $HOME/.npm:$homedir/.npm -v $HOME/.pnpm:$homedir/.pnpm \
              $node_docker_args"
 

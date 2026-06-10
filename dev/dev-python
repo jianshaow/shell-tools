@@ -1,13 +1,13 @@
 #!/bin/bash
 
-. common
-
 if [ -z "$python_image" ]; then
     python_image=jianshao/py-dev-base:3.12
 fi
-
 image=$python_image
 homedir=/home/devel
+
+. common
+
 docker_args="$python_docker_args"
 
 exec_cmd dev-python bash
