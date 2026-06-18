@@ -1,12 +1,13 @@
 #!/bin/bash
 
+homedir=/home/ubuntu
+
+. common
+
 if [ -z "$java_image" ]; then
     java_image=jianshao/java-dev:21
 fi
 image=$java_image
-homedir=/home/ubuntu
-
-. common
 
 ensure_dir "$HOME/.eclipse"
 ensure_dir "$HOME/.java"
