@@ -22,7 +22,7 @@ init_docker_args() {
         exit 1
     fi
 
-    docker_args="--network host --group-add $DOCKER_GID -e HTTPS_PROXY -e HTTP_PROXY -e NO_PROXY \
+    docker_args="--network host --group-add $DOCKER_GID -e https_proxy -e http_proxy -e no_proxy \
                 -e DISPLAY -e WAYLAND_DISPLAY -e XDG_RUNTIME_DIR -e PULSE_SERVER \
                 -v /tmp/.X11-unix:/tmp/.X11-unix -v /mnt/wslg:/mnt/wslg \
                 -v /run/user/1000:/run/user/1000 -v /etc/localtime:/etc/localtime:ro \
