@@ -32,7 +32,7 @@ init_docker_args() {
                 -v $HOME/.local:$homedir/.local -v $HOME/.ssh:$homedir/.ssh \
                 -v $HOME/.copilot:$homedir/.copilot -v $HOME/.opencode:$homedir/.opencode \
                 -v $HOME/.gitconfig:$homedir/.gitconfig -v $HOME/source:$homedir/source \
-                -v $HOME/workspace:$homedir/workspace $DOCKER_EXTRA_ARGS $docker_args"
+                -v $HOME/workspace:$homedir/workspace $docker_extra_args $docker_args"
 }
 
 ensure_dir() {
