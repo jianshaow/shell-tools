@@ -1,7 +1,5 @@
 #!/bin/bash
 
-homedir=/home/node
-
 . common
 
 if [ -z "$node_image" ]; then

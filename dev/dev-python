@@ -1,7 +1,5 @@
 #!/bin/bash
 
-homedir=/home/devel
-
 . common
 
 if [ -z "$python_image" ]; then

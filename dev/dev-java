@@ -1,7 +1,5 @@
 #!/bin/bash
 
-homedir=/home/ubuntu
-
 . common
 
 if [ -z "$java_image" ]; then

@@ -1,6 +1,7 @@
 #!/bin/bash
 
 script_dir=$(dirname $0)
+homedir=/home/devel
 
 if [ -f "$script_dir/env.sh" ]; then
     . "$script_dir/env.sh"
